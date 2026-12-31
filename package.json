@@ -11,5 +11,8 @@
   "devDependencies": {
     "chess.js": "^1.4.0",
     "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.19.0"
   }
 }

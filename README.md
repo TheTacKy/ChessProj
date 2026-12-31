@@ -20,7 +20,7 @@ whoever is around. Nobody needs an account.
 
 ## Run it
 
-You need Node.js 22 or newer.
+You need Node.js 22.19 or newer (check with `node -v`).
 
 ```
 npm install
