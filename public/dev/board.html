@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board harness</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/board.css">
+<style>
+  body { padding: 16px; }
+  #board { width: min(560px, 100%); }
+  #panel { max-width: 1000px; }
+</style>
+</head>
+<body>
+<!-- /dev/board.html shows a board, /dev/board.html?panel the settings panel. Driven by test/board. -->
+<div id="board"></div>
+<div id="panel"></div>
+<script type="module">
+import { Board } from '/js/board.js';
+import * as settings from '/js/settings.js';
+import { renderSettingsPanel } from '/js/settings-panel.js';
+import { Chess } from '/js/shared/chess.js';
+import { playSound } from '/js/sound.js';
+
+const moves = [], illegal = [];
+Object.assign(window, { settings, Chess, Board, playSound, moves, illegal });
+if (location.search === '?panel') {
+  window.cleanup = renderSettingsPanel(document.querySelector('#panel'));
+} else {
+  window.board = new Board(document.querySelector('#board'), {
+    onMove: (m) => moves.push(m),
+    onIllegal: (m) => illegal.push(m),
+  });
+  board.setPlayable('w');
+}
+window.ready = true;
+</script>
+</body>
+</html>

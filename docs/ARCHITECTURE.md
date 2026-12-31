@@ -80,8 +80,8 @@ Summary = {id,white,black,color,result,outcome:'win'|'loss'|'draw',reason,base,i
 `base` is seconds (15..10800), `inc` is seconds (0..180).
 Auto join takes the oldest matching open lobby that is not yours, else reuses your own
 waiting public one, else creates one. It must be race-safe: a seat is only ever given once, by GameDO.
-A public lobby whose host has no open game socket for 30 s is cancelled and delisted.
-Private ones last 24 h.
+A public game whose host has no open game socket for 30 s leaves the lobby until the host is back.
+Its invite link keeps working. Every waiting game expires after 24 h.
 
 ## Game socket
 
