@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "chessproj",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "LOBBY", "class_name": "LobbyDO" },
+      { "name": "GAMES", "class_name": "GameDO" },
+      { "name": "ACCOUNTS", "class_name": "AccountsDO" }
+    ]
+  },
+  // SQLite-backed classes: the only kind the Workers free plan allows.
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LobbyDO", "GameDO", "AccountsDO"] }
+  ],
+  "observability": { "enabled": true }
+}
